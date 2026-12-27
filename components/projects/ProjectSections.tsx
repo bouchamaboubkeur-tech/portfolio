@@ -58,14 +58,18 @@ export default function ProjectSections({
               if (block.type === "image") {
                 return (
                   <figure key={key}>
-                    <div className="group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface">
+                    <div className={block.dimensions
+                      ? "overflow-hidden rounded-xl border border-border bg-surface"
+                      : "group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface"}>
                       <Image
                         src={block.src}
                         alt={block.alt}
-                        fill
+                        fill={!block.dimensions}
+                        width={block.dimensions?.[0]}
+                        height={block.dimensions?.[1]}
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 1100px"
-                        className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                        className={block.dimensions ? "h-auto w-full" : "object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"}
                       />
                     </div>
 

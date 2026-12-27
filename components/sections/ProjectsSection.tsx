@@ -4,9 +4,7 @@ import { featuredProjects } from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 
 export default function ProjectsSection() {
-  // Show at most 3 real project cards; terminal CTA only appears when there are more than 3
-  const displayedProjects = featuredProjects.slice(0, 3);
-  const hasMore = featuredProjects.length > 3;
+  const displayedProjects = featuredProjects.slice(0, 4);
 
   return (
     <section
@@ -35,35 +33,10 @@ export default function ProjectsSection() {
           </Link>
         </div>
 
-        {/*
-          2-column grid.
-          Line 1: project 1 + project 2
-          Line 2: project 3 + terminal CTA slot (only if more than 3 projects exist)
-        */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {displayedProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
-
-          {/* Terminal CTA slot — only rendered when featuredProjects.length > 3 */}
-          {hasMore && (
-            <Link
-              href="/projects"
-              className="group flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border/60 px-8 py-12 text-center transition-all duration-200 hover:border-foreground/30 hover:bg-surface/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all duration-200 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
-                <ArrowUpRight className="h-5 w-5 transition-transform duration-200 ease-out group-hover:-rotate-6" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">
-                  See all projects
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  More in the full archive
-                </p>
-              </div>
-            </Link>
-          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,128 @@
+% Paris-Saclay Regulations Assistant (RAG)
+% Compile with pdfLaTeX. Save PDF pages 1-7 as 1.png, 2.png, ..., 7.png.
+\documentclass[tikz,multi=tikzpicture,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{142950}
+\definecolor{blue}{HTML}{234ED0}
+\definecolor{teal}{HTML}{087565}
+\definecolor{dim}{HTML}{465B79}
+\definecolor{edge}{HTML}{B5C5DD}
+\definecolor{paper}{HTML}{F8FAFE}
+\tikzset{
+ every picture/.style={font=\sffamily,text=ink,>=Stealth},
+ box/.style={draw=edge,fill=white,rounded corners=5pt,line width=.85pt,
+   align=center,minimum height=1.85cm,text width=3.45cm,inner sep=5pt},
+ focus/.style={box,draw=blue,fill=blue!6},
+ result/.style={box,draw=teal,fill=teal!7},
+ wide/.style={text width=4.8cm},
+ flow/.style={->,draw=dim,line width=1pt,shorten >=2pt,shorten <=2pt},
+ labeltext/.style={font=\sffamily\small,text=dim,align=center}
+}
+\newcommand{\panel}{\fill[paper,rounded corners=9pt] (0,0) rectangle (19,6.6);}
+% Style, node name, position, heading, detail
+\newcommand{\blockat}[5]{\node[#1] (#2) at (#3) {\textbf{#4}\\[3pt]{\small #5}};}
+\newcommand{\linknodes}[2]{\draw[flow] (#1)--(#2);}
+\newcommand{\chainfour}{\linknodes{a}{b}\linknodes{b}{c}\linknodes{c}{d}}
+\begin{document}
+
+% 1.png -- architecture for questions about regulations
+\begin{tikzpicture}
+\panel
+\blockat{box}{a}{2.65,1.85}{Student question}{In French or English}
+\blockat{focus}{b}{7.2,1.85}{Query builder}{Use the last query for follow-ups}
+\blockat{focus}{c}{11.8,1.85}{Dense search}{Find passages with similar meaning}
+\blockat{result}{d}{16.35,1.85}{Reranker}{Select five passages for the model}
+\blockat{box}{memory}{7.2,4.75}{Chat memory}{Previous search query}
+\blockat{box}{docs}{11.8,4.75}{Search index}{BGE-M3 vectors for the regulations}
+\blockat{result}{reply}{16.35,4.75}{Qwen3 8B}{Answer with a source or report no match}
+\chainfour
+\linknodes{memory}{b}\linknodes{docs}{c}\linknodes{d}{reply}
+\end{tikzpicture}
+
+% 2.png -- src/ingest: text, metadata and embeddings
+\begin{tikzpicture}
+\panel
+\blockat{box,wide}{a}{3.4,4.75}{University PDFs}{Extract text by page.\\Use OCR for scanned pages.}
+\blockat{focus,wide}{b}{9.5,4.75}{Text cleaning}{Remove recurring headers, footers and page numbers.}
+\blockat{focus,wide}{c}{15.6,4.75}{Passage splitting}{Split long articles and keep their section headings.}
+\blockat{box,wide}{meta}{15.6,1.85}{Source details}{Keep the document ID, page and article with each passage.}
+\blockat{focus,wide}{vec}{9.5,1.85}{BGE-M3 embeddings}{Encode the document title, section path and passage text.}
+\blockat{result,wide}{idx}{3.4,1.85}{Local index}{Save the vectors and their matching passages for search.}
+\linknodes{a}{b}\linknodes{b}{c}\linknodes{c}{meta}
+\linknodes{meta}{vec}\linknodes{vec}{idx}
+\end{tikzpicture}
+
+% 3.png -- src/retrieval/dense.py
+\begin{tikzpicture}
+\panel
+\blockat{box,wide}{q}{3.4,4.75}{Example question}{When will I get my exam notice?}
+\blockat{focus,wide}{v}{3.4,1.85}{Question vector}{BGE-M3 encodes the question as a normalized vector.}
+\blockat{box,wide}{p}{9.5,4.75}{Passage vectors}{The same model encoded the regulations in advance.}
+\blockat{focus,wide}{s}{9.5,1.85}{Cosine similarity}{Compare the question vector with each passage vector.}
+\blockat{result,wide}{r}{15.6,1.85}{Ranked passages}{Send the 30 closest matches to the reranker.}
+\linknodes{q}{v}\linknodes{v}{s}\linknodes{p}{s}\linknodes{s}{r}
+\end{tikzpicture}
+
+% 4.png -- paired experiment, same candidate pool
+\begin{tikzpicture}
+\panel
+\blockat{box}{a}{2.65,3.3}{Dense search}{Same 30 candidates for both versions}
+\blockat{box,wide}{b}{9.5,4.75}{First version}{We kept the original order based on vector similarity.}
+\blockat{focus,wide}{c}{9.5,1.85}{With a reranker}{A cross-encoder scores each passage together with the question.}
+\blockat{box}{d}{16.35,4.75}{Original top five}{Relevant passages sometimes ranked too low.}
+\blockat{result}{e}{16.35,1.85}{New top five}{A relevant passage appeared more often.}
+\draw[flow] (a.east)--++(.85,0)|-(b.west);
+\draw[flow] (a.east)--++(.85,0)|-(c.west);
+\linknodes{b}{d}\linknodes{c}{e}
+\end{tikzpicture}
+
+% 5.png -- app/query_shaper.py, two routes for regulation questions
+\begin{tikzpicture}
+\panel
+\blockat{box,wide}{m}{3.4,4.75}{Previous search}{How do I justify an absence?}
+\blockat{box,wide}{f}{3.4,1.85}{New message}{What is the deadline?}
+\blockat{focus,wide}{r}{9.5,1.85}{Conversation router}{Does the question refer to the previous topic?}
+\blockat{focus,wide}{s}{9.5,4.75}{Follow-up}{Combine the previous search with the new message.}
+\blockat{result,wide}{q}{15.6,4.75}{Combined search}{How do I justify an absence?\\--- What is the deadline?}
+\blockat{box,wide}{n}{15.6,1.85}{New topic}{Use only the new message for retrieval.}
+\linknodes{f}{r}\linknodes{r}{s}\linknodes{m}{s}\linknodes{s}{q}
+\draw[flow,dashed] (r)--(n);
+\end{tikzpicture}
+
+% 6.png -- app/generate_v2.py, src/generate.py and app/server.py
+\begin{tikzpicture}
+\panel
+\blockat{box}{a}{2.65,3.3}{Prompt}{Question, recent history and five passages}
+\blockat{focus}{b}{7.2,3.3}{Qwen3 8B}{Look for support in the supplied passages.}
+\blockat{focus}{c}{11.8,4.75}{Citation check}{Does the cited passage contain the quote?}
+\blockat{result}{d}{16.35,4.75}{Reply}{Include the quote only if it matches.}
+\blockat{box,text width=8cm}{e}{14.07,1.85}{No supporting passage found}{Tell the student the documents did not provide an answer.}
+\linknodes{a}{b}
+\draw[flow] (b.north)|-(c.west);
+\linknodes{c}{d}
+\draw[flow,dashed] (b.south)|-(e.west);
+\end{tikzpicture}
+
+% 7.png -- eval/phase2_results.md, All / answerable questions
+% Hit@1: 210 vs 248 and Hit@5: 273 vs 291 out of 318.
+\begin{tikzpicture}
+\panel
+\foreach \xx/\barcolor/\legendtext in {5.4/blue/Dense search,10.2/teal/With reranking}{
+ \fill[\barcolor,rounded corners=1pt] (\xx,5.63) rectangle ++(.38,.38);
+ \node[anchor=west] at (\xx+.49,5.82) {\legendtext};
+}
+\foreach \yy/\metric/\baseline/\reranked in {4.32/First result/66.0/78.0,2.14/Top five results/85.8/91.5}{
+ \node[anchor=east,font=\sffamily\bfseries] at (4.1,\yy) {\metric};
+ \foreach \offset/\pct/\barcolor in {.38/\baseline/blue,-.38/\reranked/teal}{
+  \begin{scope}[shift={(4.35,\yy+\offset)}]
+   \fill[edge!40,rounded corners=2pt] (0,-.28) rectangle (12,.28);
+   \fill[\barcolor,rounded corners=2pt] (0,-.28) rectangle ({.12*\pct},.28);
+   \node[anchor=west,font=\sffamily\bfseries,text=\barcolor] at (12.18,0) {\pct\%};
+  \end{scope}
+ }
+}
+\node[labeltext] at (9.5,.57) {Retrieval hit rate (318 answerable questions)};
+\end{tikzpicture}
+\end{document}
+

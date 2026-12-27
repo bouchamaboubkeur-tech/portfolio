@@ -27,6 +27,7 @@ export type ProjectContentBlock =
     }
   | {
       type: "image";
+      dimensions?: [width: number, height: number];
       src: string;
       alt: string;
       caption?: string;

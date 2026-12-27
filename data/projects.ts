@@ -1,6 +1,8 @@
 
 import type { Project } from "@/types/portfolio";
 
+const saclayImages = "/images/projects/Paris-Saclay Regulations Assistant";
+
 export const projects: Project[] = [
   
 {
@@ -259,6 +261,149 @@ export const projects: Project[] = [
   //   { label: "GitHub", url: "https://github.com/...", type: "github" },
   //   { label: "Live demo", url: "https://...", type: "demo" },
   // ],
+},
+
+{
+  slug: "paris-saclay-regulations-assistant",
+  title: "Paris-Saclay Regulations Assistant (RAG)",
+  category: "NLP / Generative AI",
+  shortDescription:
+    "A bilingual assistant that answers questions about university rules and links students to the relevant passage.",
+  description:
+    "When should I receive my exam notice? How do I justify an absence? Answering a short question can mean searching through several university PDFs. I built this independent project to help students ask in French or English, read a short answer and check the rule in the original document.",
+  technologies: ["Python", "FastAPI", "Sentence Transformers", "NumPy", "BGE-M3", "Qwen3", "Ollama"],
+  coverImage: `${saclayImages}/cover.webp`,
+  coverImageAlt: "A document, a search icon and a university building on a blue background",
+  featured: true,
+  sections: [
+    {
+      eyebrow: "01 / System Architecture",
+      title: "From a student’s question to a university rule",
+      content: [
+        {
+          type: "text",
+          content:
+            "I used retrieval-augmented generation (RAG) to separate finding the rule from explaining it. The system prepares the documents ahead of time. When a student asks a question, FastAPI runs the search and sends the selected passages to Qwen3, which runs locally through Ollama.",
+        },
+        { type: "image", src: `${saclayImages}/01.png`, dimensions: [1147, 424], alt: "The query builder uses chat history, then dense search and reranking select five passages for Qwen3." },
+      ],
+    },
+    {
+      eyebrow: "02 / Document Processing",
+      title: "Keeping each passage connected to its source",
+      content: [
+        {
+          type: "text",
+          content:
+            "I collected 100 university documents. Some were scans, so I used optical character recognition to read them. I removed repeated headers and footers, then split long articles into smaller passages. I kept the document, section and page with each passage so students could find it again.",
+        },
+        { type: "image", src: `${saclayImages}/02.png`, dimensions: [1123, 409], alt: "PDF extraction, cleaning and splitting preserve source details alongside the passage vectors." },
+      ],
+    },
+    {
+      eyebrow: "03 / Semantic Search",
+      title: "Finding a rule when the wording is different",
+      content: [
+        {
+          type: "text",
+          content:
+            "A student might ask about an “exam notice” in English while the French regulation uses “convocation”. I used BGE-M3 to turn both the question and the passages into vectors. Comparing those vectors lets the search find similar meanings across languages.",
+        },
+        { type: "image", src: `${saclayImages}/03.png`, dimensions: [1137, 405], alt: "Cosine similarity compares the question vector with stored passage vectors to find the closest matches." },
+      ],
+    },
+    {
+      eyebrow: "04 / Reranking",
+      title: "The search found the right passage, but sometimes too late",
+      content: [
+        {
+          type: "text",
+          content:
+            "I first tried sending the five closest matches directly to the model. When I reviewed the misses, I found that a passage could be about the right topic and still leave the question unanswered. The useful passage was sometimes further down the list.",
+        },
+        {
+          type: "text",
+          content:
+            "I added a reranker that reads the question alongside each of the 30 candidates. It gives each pair a new score. The model still reads only five passages, but now it gets a better selection.",
+        },
+        { type: "image", src: `${saclayImages}/04.png`, dimensions: [1141, 415], alt: "The first version keeps the similarity ranking. The second uses a cross-encoder to reorder the same candidates." },
+      ],
+    },
+    {
+      eyebrow: "05 / Multi-turn Conversations",
+      title: "What does “the deadline” refer to?",
+      content: [
+        {
+          type: "text",
+          content:
+            "Imagine a student asks “How do I justify an absence?” and then “What is the deadline?” In one live test, the assistant treated that second question as a new topic and returned a doctoral registration deadline. The challenge is deciding when to carry the previous topic forward. For a follow-up, the system combines the previous search with the new question. A new topic starts a fresh search.",
+        },
+        { type: "image", src: `${saclayImages}/05.png`, dimensions: [1138, 418], alt: "A follow-up about a deadline inherits the earlier question about justifying an absence." },
+      ],
+    },
+    {
+      eyebrow: "06 / Grounded Answers",
+      title: "Giving students a way to check the answer",
+      content: [
+        {
+          type: "text",
+          content:
+            "I asked the model to cite a passage and quote the words behind its answer. The app checks that the passage was in the search results and that the quote appears in it. If the check fails, the app hides the quote. If the passages do not cover the question, the model is instructed to say so.",
+        },
+        { type: "image", src: `${saclayImages}/06.png`, dimensions: [1144, 423], alt: "Qwen3 uses the supplied evidence. The app checks quotes before displaying them and handles missing information." },
+        {
+          type: "image",
+          src: `${saclayImages}/citation.png`,
+          dimensions: [1080, 770],
+          alt: "A French answer about exam notices with a quotation from the exam regulations and a link to page 1.",
+          caption: "The source card shows the document title, date and exact wording. Select “Ouvrir le document · p. 1” to compare the answer with the original PDF.",
+        },
+      ],
+    },
+    {
+      eyebrow: "07 / Evaluation",
+      title: "Did the reranker help?",
+      content: [
+        {
+          type: "text",
+          content:
+            "I tested both versions on 350 questions in French and English, including follow-ups and questions outside the documents. For the 318 answerable questions, I checked how often a reference passage appeared in the first five results.",
+        },
+        { type: "image", src: `${saclayImages}/07.png`, dimensions: [1125, 408], alt: "Reranking improved first-result hits from 66.0% to 78.0% and top-five hits from 85.8% to 91.5%." },
+        {
+          type: "text",
+          content:
+            "With reranking, the top five included a reference passage for 18 more questions overall. Better retrieval helped, but it did not guarantee a correct answer. On follow-ups, the model actually returned fewer answers with both the expected citation and a matching quote. That is where I would focus next.",
+        },
+      ],
+    },
+    {
+      eyebrow: "08 / Chat Interface",
+      title: "Following a conversation about exam notices",
+      content: [
+        {
+          type: "text",
+          content:
+            "Students can switch between French and English, type a question or try an example about exams, absences or doctoral studies. I kept the search scores behind a separate control so students can focus on the answer and its source.",
+        },
+        { type: "image", src: `${saclayImages}/assistant.png`, dimensions: [1360, 850], alt: "The French chat screen with a language switch, question box and three example questions." },
+        {
+          type: "image",
+          src: `${saclayImages}/conversation.png`,
+          dimensions: [1080, 1190],
+          alt: "Two questions in French about when and how students receive exam notices, each with a source card.",
+          caption: "The student asks when to expect an exam notice, then how the university sends it. Both answers point to the same passage in the exam regulations.",
+        },
+        {
+          type: "image",
+          src: `${saclayImages}/history.png`,
+          dimensions: [1220, 770],
+          alt: "The history panel shows both questions and answers, with the most recent exchange first.",
+          caption: "Opening “Historique” brings the earlier answers back into view without leaving the chat.",
+        },
+      ],
+    },
+  ],
 },
 
 {
