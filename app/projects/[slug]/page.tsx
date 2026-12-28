@@ -103,23 +103,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         >
           {project.shortDescription}
         </p>
-
-        {hasLinks && (
-          <ul
-            style={delay(180)}
-            className="reveal mt-8 flex flex-wrap gap-3"
-          >
-            {project.links?.map((link, index) => (
-              <li key={`${link.label}-${link.url}`}>
-                <ProjectLink
-                  label={link.label}
-                  url={link.url}
-                  primary={index === 0}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
       </header>
 
       {/* Cover image */}
@@ -188,6 +171,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className="mt-16 border-t border-border pt-12">
         <ProjectSections sections={project.sections} />
       </div>
+
+      {hasLinks && (
+        <ul className="mt-10 flex flex-wrap gap-6">
+          {project.links?.map((link) => (
+            <li key={link.url}>
+              <ProjectLink label={link.label} url={link.url} />
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Footer navigation */}
       <footer className="mt-20 flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
@@ -286,22 +279,13 @@ function TechnologyChip({ name }: { name: Technology }) {
 function ProjectLink({
   label,
   url,
-  primary,
 }: {
   label: string;
   url: string;
-  primary: boolean;
 }) {
   const isExternal = /^https?:\/\//i.test(url);
 
-  const className = [
-    "group inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium",
-    "transition-[color,background-color,transform] duration-200 motion-safe:active:scale-[0.98]",
-    focusRing,
-    primary
-      ? "bg-foreground text-background hover:bg-foreground/90"
-      : "border border-border bg-card text-foreground hover:bg-surface",
-  ].join(" ");
+  const className = `group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline underline-offset-4 hover:text-muted-foreground ${focusRing}`;
 
   if (isExternal) {
     return (

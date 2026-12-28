@@ -267,7 +267,10 @@ export const projects: Project[] = [
 
 {
   slug: "paris-saclay-regulations-assistant",
-  demoVideo: { src: "/videos/paris-saclay-preview.webm" },
+  links: [
+    { label: "View on GitHub", url: "https://github.com/bouchamaboubkeur-tech/RAG-Reglo", type: "github" },
+  ],
+  demoVideo: { src: "/videos/paris-saclay-demo.mp4" },
   title: "Paris-Saclay Regulations Assistant (RAG)",
   category: "NLP / Generative AI",
   shortDescription:
