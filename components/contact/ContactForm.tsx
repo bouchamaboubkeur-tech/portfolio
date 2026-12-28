@@ -27,14 +27,12 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 transition-all duration-200">
+    <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8 transition-all duration-200">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-foreground">
           Send a direct message
         </h3>
-        <p className="text-xs text-muted-foreground mt-1">
-          Have an inquiry, project proposal, or opportunity? Drop me a line below.
-        </p>
+
       </div>
 
       {state?.success ? (
@@ -57,7 +55,7 @@ export default function ContactForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
           {/* Honeypot field for bot protection (hidden from humans) */}
           <input
             type="text"
@@ -87,13 +85,13 @@ export default function ContactForm() {
               Your Email <span className="text-foreground/70">*</span>
             </label>
             <input
-              id="email"
+              id="email" maxLength={254}
               name="email"
               type="email"
               required
               disabled={isPending}
               placeholder="e.g. your.email@example.com"
-              className="w-full rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground focus:bg-background focus:outline-none disabled:opacity-50"
+              className="w-full rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-neutral-400 focus:ring-3 focus:ring-neutral-100 focus:bg-background focus:outline-none disabled:opacity-50"
             />
           </div>
 
@@ -106,17 +104,17 @@ export default function ContactForm() {
               Subject
             </label>
             <input
-              id="subject"
+              id="subject" maxLength={200}
               name="subject"
               type="text"
               disabled={isPending}
               placeholder="e.g. AI / Data Science Internship opportunity"
-              className="w-full rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground focus:bg-background focus:outline-none disabled:opacity-50"
+              className="w-full rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-neutral-400 focus:ring-3 focus:ring-neutral-100 focus:bg-background focus:outline-none disabled:opacity-50"
             />
           </div>
 
           {/* Message */}
-          <div>
+          <div className="flex flex-1 flex-col">
             <label
               htmlFor="message"
               className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5"
@@ -124,13 +122,13 @@ export default function ContactForm() {
               Message <span className="text-foreground/70">*</span>
             </label>
             <textarea
-              id="message"
+              id="message" maxLength={5000}
               name="message"
               rows={4}
               required
               disabled={isPending}
               placeholder="Write your message here..."
-              className="w-full resize-y rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground focus:bg-background focus:outline-none disabled:opacity-50"
+              className="w-full flex-auto resize-y rounded-xl border border-border bg-surface/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-neutral-400 focus:ring-3 focus:ring-neutral-100 focus:bg-background focus:outline-none disabled:opacity-50"
             />
           </div>
 

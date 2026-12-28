@@ -15,7 +15,7 @@ export default function EventCard({ event }: EventCardProps) {
   const imageAlt = event.imageAlt || event.coverImageAlt || `${title} cover image`;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-150 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-card-hover">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-150 hover:border-foreground/25 hover:shadow-card-hover">
       {/* Cover image */}
       <div className="relative aspect-video w-full overflow-hidden bg-surface">
         {image ? (
@@ -23,9 +23,8 @@ export default function EventCard({ event }: EventCardProps) {
             src={image}
             alt={imageAlt}
             fill
-            unoptimized
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
+            className="object-cover transition-transform duration-500 ease-out "
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -37,10 +36,10 @@ export default function EventCard({ event }: EventCardProps) {
       </div>
 
       {/* Card content */}
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div className="flex flex-1 flex-col gap-3 p-5 lg:p-6">
         {/* Category + optional period/date */}
         {(category || date) && (
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {category && (
               <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {category}
@@ -55,7 +54,7 @@ export default function EventCard({ event }: EventCardProps) {
         )}
 
         {/* Event title */}
-        <h3 className="text-base font-semibold leading-snug text-foreground">
+        <h3 className="text-xl tracking-tight font-semibold leading-snug text-foreground">
           {title}
         </h3>
 
@@ -72,7 +71,7 @@ export default function EventCard({ event }: EventCardProps) {
         {/* Detail page link */}
         <Link
           href={`/events/${event.slug}`}
-          className="mt-auto inline-flex items-center justify-between pt-2 text-sm font-medium text-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="after:absolute after:inset-0 mt-auto inline-flex items-center justify-between pt-2 text-sm font-medium text-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span>View details</span>
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-foreground border border-border/70 transition-all duration-200 group-hover:bg-foreground group-hover:text-background group-hover:border-foreground">

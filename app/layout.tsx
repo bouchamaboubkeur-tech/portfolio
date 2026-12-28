@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
-  // PLACEHOLDER — final wording to be confirmed in Phase 6
   title: "Boubkeur Bouchama — Data Science & AI Engineer",
   description:
     "Portfolio of Boubkeur Bouchama, a Data Science and AI engineer pursuing opportunities in Data Science, Machine Learning, and AI.",
 };
 
 import Navbar from "@/components/layout/Navbar";
-import FloatingActions from "@/components/layout/FloatingActions";
 
 export default function RootLayout({
   children,
@@ -30,12 +24,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <Navbar />
         <div className="flex-1">{children}</div>
-        <FloatingActions />
       </body>
     </html>
   );

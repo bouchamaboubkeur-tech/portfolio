@@ -4,6 +4,7 @@
  */
 
 export type GalleryImage = {
+  dimensions?: [width: number, height: number];
   src: string;
   alt: string;
   caption?: string;
@@ -35,6 +36,7 @@ export type ProjectContentBlock =
   | {
       type: "gallery";
       images: GalleryImage[];
+      caption?: string;
     };
 
 export type ProjectSection = {

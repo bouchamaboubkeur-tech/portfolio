@@ -36,6 +36,11 @@ export const skills: Skill[] = [
 
   // ── AI & ML ───────────────────────────────────────────────────────────────
   {
+    name: "Ollama",
+    category: "AI & ML",
+    logoPath: "/images/tech/ollama.svg",
+  },
+  {
     name: "PyTorch",
     category: "AI & ML",
     logoPath: "/images/skills/pytorch.svg",

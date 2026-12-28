@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ZoomImage from "@/components/common/ZoomImage";
 import type { GalleryImage } from "@/types/portfolio";
 
 interface ImageGalleryProps {
@@ -51,12 +51,12 @@ export default function ImageGallery({
                     </p>
                   </div>
                 ) : (
-                  <Image
+                  <ZoomImage
                     src={image.src}
                     alt={image.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-cover"
                   />
                 )}
               </div>

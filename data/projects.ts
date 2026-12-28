@@ -12,7 +12,7 @@ export const projects: Project[] = [
   duration: "9 months",
 
   shortDescription:
-    "Real-Time AI Voice Agent for Automated Restaurant Order Management",
+    "A voice agent that takes restaurant orders by phone and WhatsApp, handles custom requests and confirms each order.",
 
   description:
     "This project is an AI-powered restaurant voice agent designed to automate order taking through GSM and WhatsApp calls. Built with Twilio, FastAPI, the OpenAI Realtime API, and PostgreSQL, it enables natural, real-time conversations, understands customer requests, navigates structured menus, and manages order customization and confirmation. A dedicated management dashboard allows restaurant owners to manage menus, process orders, and extract menu data from existing documents using OCR. The system combines real-time voice interaction, structured tool calling, and centralized order management into a unified solution for restaurant operations.",
@@ -386,12 +386,16 @@ export const projects: Project[] = [
           content:
             "Students can switch between French and English, type a question or try an example about exams, absences or doctoral studies. I kept the search scores behind a separate control so students can focus on the answer and its source.",
         },
-        { type: "image", src: `${saclayImages}/assistant.png`, dimensions: [1360, 850], alt: "The French chat screen with a language switch, question box and three example questions." },
         {
-          type: "image",
-          src: `${saclayImages}/conversation.png`,
-          dimensions: [1080, 1190],
-          alt: "Two questions in French about when and how students receive exam notices, each with a source card.",
+          type: "gallery",
+          images: [
+            { src: `${saclayImages}/assistant.png`, dimensions: [1360, 850], alt: "The French chat screen with a language switch, question box and three example questions." },
+            {
+              src: `${saclayImages}/conversation.png`,
+              dimensions: [1080, 1190],
+              alt: "Two questions in French about when and how students receive exam notices, each with a source card.",
+            },
+          ],
           caption: "The student asks when to expect an exam notice, then how the university sends it. Both answers point to the same passage in the exam regulations.",
         },
         {
@@ -413,7 +417,7 @@ export const projects: Project[] = [
   duration: "3 months",
 
   shortDescription:
-    "Developing a French paraphrase generation system through corpus preparation, dataset construction, and language model fine-tuning.",
+    "I built a French paraphrase dataset and fine-tuned language models to rephrase sentences while preserving their meaning.",
 
   description:
     "This project explored the development of a French paraphrase generation system capable of producing alternative formulations of a sentence while preserving its original meaning. The workflow began with approximately 3 GB of raw French text from research papers, books, and other documentary sources, which was processed to build a clean sentence corpus. The prepared corpus was combined with existing and synthetically generated paraphrase pairs to construct a training dataset. A pretrained mT5-base model was then adapted using parameter-efficient fine-tuning with LoRA, with its performance assessed through semantic similarity and character-level evaluation metrics.",
@@ -639,10 +643,9 @@ export const projects: Project[] = [
   slug: "revenue-analysis-forecasting",
   title: "Revenue Analysis & Forecasting",
   category: "Data Analytics / Machine Learning",
-  duration: "6 months", // TODO: replace with the real internship duration
  
   shortDescription:
-    "Analyzing insurance sales data, building an interactive dashboard, and forecasting revenue and contract volumes with machine learning.",
+    "I built a dashboard for insurance sales and trained models to forecast revenue and contract volumes.",
  
   description:
     "During this internship at SAA, an Algerian insurance company, I worked on turning sales records into decision-support tools. The project covered the full analytics workflow: extracting and preparing data from an Oracle database, exploring sales patterns, building an interactive Power BI dashboard, and developing machine learning models to forecast revenue and contract volumes. After comparing several gradient boosting regressors, a tuned CatBoost model reached an R² of 0.91 and was used to produce 2025 forecasts for each product and branch.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, ArrowUp } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
@@ -37,7 +38,7 @@ export default function ContactSection() {
     <footer
       id="contact"
       aria-label="Contact Information"
-      className="border-t border-border bg-surface/30 pt-24 pb-16 sm:pt-32"
+      className="border-t border-border bg-surface/30 py-14"
     >
       <div className="mx-auto max-w-6xl px-6">
         {/* Main contact area: 2-column layout */}
@@ -52,9 +53,7 @@ export default function ContactSection() {
                 Let&apos;s build together.
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground mb-8">
-                Seeking internship and project opportunities in Data Science, Machine
-                Learning, and AI — primarily in France. Fill out the direct message
-                form, or connect with me via professional channels.
+                I’m looking for internships and projects in data science, machine learning and AI, primarily in France.
               </p>
             </div>
 
@@ -71,7 +70,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <p className="text-[11px] font-medium text-muted-foreground">Email</p>
-                    <p className="text-sm font-semibold text-foreground">bouchamaboubkeur@gmail.com</p>
+                    <p className="break-all text-sm font-semibold text-foreground">bouchamaboubkeur@gmail.com</p>
                   </div>
                 </div>
               </a>
@@ -90,6 +89,24 @@ export default function ContactSection() {
                   <div>
                     <p className="text-[11px] font-medium text-muted-foreground">LinkedIn</p>
                     <p className="text-sm font-semibold text-foreground">Boubkeur Bouchama</p>
+                  </div>
+                </div>
+              </a>
+
+              {/* GitHub */}
+              <a
+                href="https://github.com/bouchamaboubkeur-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center rounded-xl border border-border bg-card p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-card-hover"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+                    <Image src="/images/tech/github.svg" alt="" width={20} height={20} className="group-hover:invert" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-muted-foreground">GitHub</p>
+                    <p className="text-sm font-semibold text-foreground">bouchamaboubkeur-tech</p>
                   </div>
                 </div>
               </a>

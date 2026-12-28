@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import ZoomImage from "@/components/common/ZoomImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -183,7 +183,7 @@ function CoverImage({
 }) {
   return (
     <div className="mt-10 overflow-hidden rounded-xl border border-border bg-surface">
-      <Image
+      <ZoomImage
         src={src}
         alt={`${title} cover`}
         width={1600}
@@ -322,7 +322,7 @@ function ContentBlock({
 
       return (
         <figure className="overflow-hidden rounded-xl border border-border bg-surface">
-          <Image
+          <ZoomImage
             src={block.src}
             alt={block.alt || `${eventTitle} image`}
             width={1600}

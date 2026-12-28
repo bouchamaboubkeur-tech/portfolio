@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import Image from "next/image";
 import Link from "next/link";
-import { User, ArrowUpRight, MapPin } from "lucide-react";
+import { User, ArrowDown, MapPin, Mail } from "lucide-react";
 
 /**
  * Checks for a user-provided profile picture in /public/images/.
@@ -24,99 +24,39 @@ export default function HeroSection() {
   const profileImage = getProfileImagePath();
 
   return (
-    <section
-      id="hero"
-      aria-label="Introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20 sm:py-28"
-    >
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* ── Left: Profile picture ─────────────────────────── */}
-          <div className="order-first flex justify-center lg:order-none lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-3xl border border-border bg-surface/60 shadow-sm">
-              {profileImage ? (
-                <Image
-                  src={profileImage}
-                  alt="Boubkeur Bouchama"
-                  fill
-                  priority
-                  sizes="360px"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center p-10 text-center bg-gradient-to-b from-surface/80 to-surface/30">
-                  <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-card border border-border/70 text-foreground/70 shadow-xs">
-                    <User className="h-10 w-10 text-muted-foreground" />
-                  </div>
-                  <p className="text-sm font-semibold text-foreground mb-1">
-                    Your Photo Here
-                  </p>
-                  <p className="text-xs text-muted-foreground max-w-[220px] leading-relaxed">
-                    Place <code className="rounded bg-card px-1.5 py-0.5 font-mono text-[11px] border border-border/60">profile.jpg</code> in <code className="font-mono text-[11px]">/public/images/</code>
-                  </p>
-                </div>
-              )}
-
-              {/* Availability chip — bottom of photo */}
-              <div className="absolute inset-x-4 bottom-4">
-                <div className="flex items-center justify-center gap-2 rounded-xl border border-border/50 bg-background/80 px-4 py-2.5 backdrop-blur-md">
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
-                  <span className="truncate text-xs font-medium text-foreground">
-                    Available for internships
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ── Right: Content (centered against the photo) ───── */}
-          <div className="lg:col-span-7">
-            {/* Eyebrow */}
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Data Science &amp; AI Engineer
-            </p>
-
-            {/* Name — subtle gradient */}
-            <h1 className="mb-7 text-5xl font-bold leading-[1.06] tracking-tight bg-gradient-to-br from-foreground via-foreground to-foreground/40 bg-clip-text text-transparent sm:text-6xl lg:text-[3.7rem]">
-              Boubkeur Bouchama
-            </h1>
-
-            {/* Description */}
-            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Engineer in Data Science and Artificial Intelligence at
-              École Nationale Polytechnique, pursuing an M2 in Traitement
-              de l&apos;information et exploitation des données (TRIED) within the
-              Paris&#8209;Saclay academic environment.
-            </p>
-
-            {/* Location */}
-            <div className="mt-5 flex items-center gap-2 text-base text-muted-foreground">
-              <MapPin className="h-4 w-4 shrink-0" />
-              <span>Paris, France</span>
-              <span className="mx-1.5 h-1 w-1 rounded-full bg-border" />
-              <span className="text-muted-foreground/70">Open to relocation</span>
-            </div>
-
-            {/* CTAs */}
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                href="/#projects"
-                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-foreground px-7 text-[15px] font-medium text-background transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                <span>View Projects</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-6" />
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex h-12 items-center rounded-xl border border-border px-7 text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                Get in touch
-              </Link>
-            </div>
-          </div>
+    <section id="hero" aria-label="Introduction"
+      className="mx-auto grid w-full max-w-6xl items-center gap-8 px-6 py-10 md:grid-cols-[34%_1fr] md:gap-[7%] md:py-18 lg:py-22">
+      <div className="relative mx-auto aspect-[5/6] w-full max-w-60 overflow-hidden rounded-[22px] bg-surface md:max-w-none">
+        {profileImage ? (
+          <Image src={profileImage} alt="Boubkeur Bouchama" fill preload
+            sizes="(max-width: 767px) 240px, 380px" className="object-cover" />
+        ) : <User className="m-auto h-full w-1/3" />}
+        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-medium">
+          <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50"/>
+          Available for internships
+        </div>
+      </div>
+      <div className="text-center md:text-left">
+        <p className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[.16em] text-muted-foreground uppercase md:justify-start">
+          <span className="hidden h-px w-8 bg-current md:block"/> Data Science &amp; AI Engineer
+        </p>
+        <h1 className="mt-4 text-[clamp(2.2rem,8vw,3.8rem)] leading-[1.07] font-semibold tracking-[-.058em] md:text-[clamp(2rem,5.55vw,4.05rem)]">
+          Boubkeur Bouchama
+        </h1>
+        <p className="mx-auto mt-5 max-w-[57ch] text-base leading-[1.7] text-muted-foreground md:mx-0 lg:text-lg">
+          I work across data science and machine learning, with a special interest in large language models and agentic AI.
+          After studying at École Nationale Polytechnique, I’m now pursuing the TRIED master’s (M2) within the Paris-Saclay network.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground md:justify-start">
+          <MapPin size={16}/> Paris, France <span className="mx-1 size-1 rounded-full bg-neutral-400"/> Open to relocation
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-medium md:justify-start">
+          <Link href="/#projects" className="inline-flex h-12 items-center gap-3 rounded-lg bg-foreground px-4 text-white hover:bg-neutral-800 sm:px-6">
+            View projects <ArrowDown size={17}/>
+          </Link>
+          <Link href="/#contact" className="inline-flex h-12 items-center gap-2 rounded-lg border border-black/15 px-4 hover:bg-muted sm:px-6">
+            <Mail size={17}/> Get in touch
+          </Link>
         </div>
       </div>
     </section>

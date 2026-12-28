@@ -24,6 +24,9 @@ export const technologyLogos: Record<string, string> = {
 
   // ── AI & APIs ─────────────────────────────────────────────────────────────
   "OpenAI Realtime API": "/images/tech/openai.svg",
+  "BGE-M3": "/images/tech/baai.svg",
+  Qwen3: "/images/tech/qwen.svg",
+  Ollama: "/images/tech/ollama.svg",
   OpenAI: "/images/tech/openai.svg",
 
   // ── Infrastructure & Services ─────────────────────────────────────────────

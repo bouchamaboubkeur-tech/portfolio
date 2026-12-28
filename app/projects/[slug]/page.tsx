@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ZoomImage from "@/components/common/ZoomImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
@@ -126,7 +127,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           style={delay(270)}
           className="reveal mt-12 overflow-hidden rounded-xl border border-border bg-surface"
         >
-          <Image
+          <ZoomImage
             src={project.coverImage}
             alt={project.coverImageAlt || `${project.title} cover image`}
             width={1600}

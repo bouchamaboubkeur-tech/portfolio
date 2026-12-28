@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ZoomImage from "@/components/common/ZoomImage";
 import type { ProjectSection } from "@/types/portfolio";
 
 interface ProjectSectionsProps {
@@ -61,7 +61,7 @@ export default function ProjectSections({
                     <div className={block.dimensions
                       ? "overflow-hidden rounded-xl border border-border bg-surface"
                       : "group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface"}>
-                      <Image
+                      <ZoomImage
                         src={block.src}
                         alt={block.alt}
                         fill={!block.dimensions}
@@ -69,7 +69,7 @@ export default function ProjectSections({
                         height={block.dimensions?.[1]}
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 1100px"
-                        className={block.dimensions ? "h-auto w-full" : "object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"}
+                        className={block.dimensions ? "h-auto w-full" : "object-cover"}
                       />
                     </div>
 
@@ -86,21 +86,27 @@ export default function ProjectSections({
                 return (
                   <div
                     key={key}
-                    className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+                    className={block.images.length === 2 && block.images.every(image => image.dimensions)
+                      ? "grid gap-5 sm:grid-cols-[1.76fr_1fr]"
+                      : "grid grid-cols-1 gap-5 sm:grid-cols-2"}
                   >
                     {block.images.map((image, imageIndex) => (
                       <figure
                         key={`${image.src}-${imageIndex}`}
                         className="min-w-0"
                       >
-                        <div className="group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface">
-                          <Image
+                        <div className={image.dimensions
+                          ? "overflow-hidden rounded-xl border bg-surface"
+                          : "group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface"}>
+                          <ZoomImage
                             src={image.src}
                             alt={image.alt}
-                            fill
+                            fill={!image.dimensions}
+                            width={image.dimensions?.[0]}
+                            height={image.dimensions?.[1]}
                             unoptimized
                             sizes="(max-width: 640px) 100vw, 50vw"
-                            className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                            className={image.dimensions ? "h-auto w-full" : "object-cover"}
                           />
                         </div>
 
@@ -111,6 +117,11 @@ export default function ProjectSections({
                         )}
                       </figure>
                     ))}
+                    {block.caption && (
+                      <p className="sm:col-span-2 text-sm leading-6 text-muted-foreground">
+                        {block.caption}
+                      </p>
+                    )}
                   </div>
                 );
               }

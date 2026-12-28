@@ -9,20 +9,16 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="py-24 sm:py-32">
+    <div className="py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-6">
         {/* Page header */}
         <div className="mb-12 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3">
             Portfolio
           </p>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mb-4">
+          <h1 className="text-3xl font-semibold tracking-[-.04em] text-foreground sm:text-4xl mb-4">
             All Projects
           </h1>
-          <p className="text-base text-muted-foreground leading-relaxed">
-            A comprehensive list of engineering projects, machine learning systems,
-            and research internships.
-          </p>
         </div>
 
         {/* Projects grid */}

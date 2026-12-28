@@ -2,97 +2,57 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Download, Menu, X } from "lucide-react";
 
-const NAV_LINKS = [
-  { href: "/#hero", label: "Home" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#events", label: "Associations" },
-  { href: "/#contact", label: "Contact" },
-] as const;
+const sections = [
+  ["hero", "Home"], ["projects", "Projects"], ["events", "Associations"],
+  ["skills", "Skills"], ["contact", "Contact"],
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const path = usePathname();
+  const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 8);
-    handler();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    if (path !== "/") return;
+    function update() {
+      const current = sections.filter(([id]) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= 110;
+      });
+      setActive(window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+        ? "contact" : current.at(-1)?.[0] ?? "hero");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [path]);
 
   return (
-    <header
-      className={[
-        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,backdrop-filter,border-color] duration-200",
-        scrolled
-          ? "border-b border-border bg-background/90 backdrop-blur-md"
-          : "bg-background",
-      ].join(" ")}
-    >
-      <div className="relative mx-auto flex h-full max-w-6xl items-center justify-center px-6">
-        {/* Centered desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="rounded-sm text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
+    <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md"
+      onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
+      <div className="mx-auto flex h-17 max-w-6xl items-center justify-between px-6 md:h-19">
+        <Link href="/#hero" onClick={() => setOpen(false)} aria-label="Boubkeur Bouchama home"
+          className="text-[29px] font-extrabold tracking-[-0.085em]">BB.</Link>
+        <nav id="navigation" aria-label="Primary"
+          className={(open ? "flex" : "hidden") + " absolute inset-x-0 top-full flex-col border-b bg-white px-6 py-3 md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0 md:pl-20"}>
+          {sections.map(([id, label]) => (
+            <Link key={id} href={"/#" + id} onClick={() => setOpen(false)}
+              aria-current={(path === "/" ? active : path.split("/")[1]) === id ? "location" : undefined}
+              className="py-2 text-sm font-medium text-muted-foreground hover:text-black aria-current:text-black aria-current:underline underline-offset-8 decoration-2">
               {label}
             </Link>
           ))}
         </nav>
-
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav-panel"
-          onClick={() => setOpen((v) => !v)}
-          className="absolute right-6 flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
-        >
-          <span
-            className={`block h-px w-5 bg-foreground transition-all duration-200 origin-center ${
-              open ? "translate-y-[7px] rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`block h-px w-5 bg-foreground transition-all duration-200 ${
-              open ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block h-px w-5 bg-foreground transition-all duration-200 origin-center ${
-              open ? "-translate-y-[7px] -rotate-45" : ""
-            }`}
-          />
-        </button>
-      </div>
-
-      {/* Mobile nav panel — slides open with max-height transition */}
-      <div
-        id="mobile-nav-panel"
-        className={`overflow-hidden border-b border-border bg-background transition-all duration-200 md:hidden ${
-          open ? "max-h-64" : "max-h-0"
-        }`}
-      >
-        <nav
-          aria-label="Mobile navigation"
-          className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-6 py-4 text-center"
-        >
-          {NAV_LINKS.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="w-full rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-4">
+          <a href="/cv.pdf" download className="flex items-center gap-2 rounded-lg border border-black/15 px-4 py-2 text-sm font-medium hover:bg-muted">
+            <Download size={16}/> Download CV
+          </a>
+          <button aria-controls="navigation" aria-expanded={open} aria-label="Toggle navigation"
+            onClick={() => setOpen(!open)} className="md:hidden">{open ? <X/> : <Menu/>}</button>
+        </div>
       </div>
     </header>
   );
