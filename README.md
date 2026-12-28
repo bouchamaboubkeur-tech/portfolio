@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Add a project demo
+
+Put an MP4 or WebM file in `public/videos/`. In `data/projects.ts`, add this field next to the project's `slug`.
+
+```ts
+demoVideo: { src: "/videos/monad.mp4" },
+```
+
+For captions, add `captions: { src: "/videos/monad.vtt", language: "en", label: "English" }` inside the same object. A direct HTTPS video URL also works as the source.
+
+For YouTube, use `demoVideo: { youtubeId: "VIDEO_ID" },` with the ID from the video URL. Omit `demoVideo` to hide the button. Video players load only when someone selects **Watch demo**.
+
 ## Getting Started
 
 First, run the development server:

@@ -45,9 +45,14 @@ export type ProjectSection = {
   content: ProjectContentBlock[];
 };
 
+export type ProjectDemo =
+  | { src: string; captions?: { src: string; language: string; label: string } }
+  | { youtubeId: string };
+
 export type Project = {
   slug: string;
   title: string;
+  demoVideo?: ProjectDemo;
 
   /** Short description shown on project cards and detail pages. */
   shortDescription: string;

@@ -265,6 +265,7 @@ export const projects: Project[] = [
 
 {
   slug: "paris-saclay-regulations-assistant",
+  demoVideo: { src: "/videos/paris-saclay-preview.webm" },
   title: "Paris-Saclay Regulations Assistant (RAG)",
   category: "NLP / Generative AI",
   shortDescription:

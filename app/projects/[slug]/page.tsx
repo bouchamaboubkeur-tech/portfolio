@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 
 import ProjectSections from "@/components/projects/ProjectSections";
+import DemoVideo from "@/components/projects/DemoVideo";
 import { projects } from "@/data/projects";
 import { technologyLogos } from "@/data/technologies";
 
@@ -138,6 +139,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="settle h-auto max-h-[75vh] w-full object-contain"
           />
         </div>
+      )}
+
+      {project.demoVideo && (
+        <DemoVideo key={project.slug} video={project.demoVideo} title={project.title} />
       )}
 
       {/* Overview + project facts */}
