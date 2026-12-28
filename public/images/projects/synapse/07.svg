@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="422" viewBox="0 0 1120 422" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+<path fill="#5e6f8b" d="M0 0L7 4L0 8L2 4Z"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="30" y="53" width="266" height="126" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="163" y="90" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Proposed edit</text>
+<text x="163" y="125" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Two endpoints</text>
+<text x="163" y="154" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and valid IDs?</text>
+<path d="M302 116H384" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="394" y="53" width="321" height="126" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="554.5" y="90" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Check the graph</text>
+<text x="554.5" y="125" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">No self-links or edits</text>
+<text x="554.5" y="154" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">to protected facts.</text>
+<path d="M721 116H790" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<text x="757" y="96" font-size="19" font-weight="700" text-anchor="middle" fill="#08745e">Pass</text>
+<rect x="800" y="53" width="290" height="126" rx="15" fill="#e8f7f3" stroke="#27927d" stroke-width="2"/>
+<text x="945" y="90" font-size="25" font-weight="700" text-anchor="middle" fill="#08745e">Apply the edit</text>
+<text x="945" y="125" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Save the source</text>
+<text x="945" y="154" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and a new version.</text>
+<path d="M555 185V260" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<text x="576" y="230" font-size="20" font-weight="700" text-anchor="start" fill="#96550e">Invalid</text>
+<rect x="394" y="270" width="321" height="119" rx="15" fill="#fff6e8" stroke="#d99543" stroke-width="2"/>
+<text x="554.5" y="303.5" font-size="25" font-weight="700" text-anchor="middle" fill="#96550e">Retry once</text>
+<text x="554.5" y="338.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Send feedback about</text>
+<text x="554.5" y="367.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">the failed check.</text>
+<path d="M388 329H163V190" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<path d="M722 329H790" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="800" y="270" width="290" height="119" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="945" y="303.5" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Still invalid?</text>
+<text x="945" y="338.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Skip the edit.</text>
+<text x="945" y="367.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Keep the transcript.</text>
+</svg>

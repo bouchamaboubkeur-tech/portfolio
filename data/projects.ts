@@ -1,9 +1,11 @@
 
+import { synapse } from "./synapse";
 import type { Project } from "@/types/portfolio";
 
 const saclayImages = "/images/projects/Paris-Saclay Regulations Assistant";
 
 export const projects: Project[] = [
+  synapse,
   
 {
   slug: "monad",

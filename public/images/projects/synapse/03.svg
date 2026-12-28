@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="412" viewBox="0 0 1120 412" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+<path fill="#5e6f8b" d="M0 0L7 4L0 8L2 4Z"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="31" y="35" width="324" height="113" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="193" y="80.5" font-size="24" font-weight="700" text-anchor="middle" fill="#15284c">Current message</text>
+<text x="193" y="115.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">“Move Mira’s set to 9 PM.”</text>
+<rect x="398" y="35" width="324" height="113" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="560" y="80.5" font-size="24" font-weight="700" text-anchor="middle" fill="#15284c">Recent conversation</text>
+<text x="560" y="115.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Up to two messages</text>
+<rect x="765" y="35" width="324" height="113" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="927" y="80.5" font-size="24" font-weight="700" text-anchor="middle" fill="#15284c">Current graph</text>
+<text x="927" y="115.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Names, IDs and links</text>
+<path d="M193 153V185H927V153" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M560 153V209" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="365" y="220" width="390" height="155" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="560" y="256.5" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Graph model</text>
+<text x="560" y="291.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Follows the instructions</text>
+<text x="560" y="320.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and returns a change</text>
+<text x="560" y="349.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">in a fixed format.</text>
+<rect x="31" y="247" width="261" height="101" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="161.5" y="286.5" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Instructions</text>
+<text x="161.5" y="321.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">What to remember</text>
+<rect x="828" y="247" width="261" height="101" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="958.5" y="286.5" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Output format</text>
+<text x="958.5" y="321.5" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Nodes and edges</text>
+<path d="M298 297H355" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<path d="M822 297H765" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+</svg>

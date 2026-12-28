@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+<path fill="#5e6f8b" d="M0 0L7 4L0 8L2 4Z"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="28" y="124" width="264" height="132" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="160" y="164" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Graph context</text>
+<text x="160" y="199" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Does it fit the</text>
+<text x="160" y="228" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">input budget?</text>
+<path d="M298 190H340V98H390" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<path d="M340 190V281H390" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<text x="362" y="75" font-size="21" font-weight="700" text-anchor="middle" fill="#08745e">Yes</text>
+<text x="362" y="318" font-size="21" font-weight="700" text-anchor="middle" fill="#244cce">No</text>
+<rect x="400" y="31" width="353" height="134" rx="15" fill="#e8f7f3" stroke="#27927d" stroke-width="2"/>
+<text x="576.5" y="72" font-size="25" font-weight="700" text-anchor="middle" fill="#08745e">Use the full graph</text>
+<text x="576.5" y="107" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Keep all active links</text>
+<text x="576.5" y="136" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and isolated nodes.</text>
+<rect x="400" y="214" width="353" height="134" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="576.5" y="255" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Rank the candidates</text>
+<text x="576.5" y="290" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Favor name matches,</text>
+<text x="576.5" y="319" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">recent topics and neighbors.</text>
+<path d="M759 98H808V281H759" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M808 190H847" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="857" y="124" width="235" height="132" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="974.5" y="164" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Model input</text>
+<text x="974.5" y="199" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">A list of names</text>
+<text x="974.5" y="228" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and short IDs.</text>
+</svg>

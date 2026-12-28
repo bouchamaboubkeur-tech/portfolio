@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="375" viewBox="0 0 1120 375" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+<path fill="#5e6f8b" d="M0 0L7 4L0 8L2 4Z"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="26" y="30" width="300" height="120" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="176" y="79" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">User writes</text>
+<text x="176" y="114" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">“Add lights to Soler.”</text>
+<rect x="26" y="225" width="300" height="120" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="176" y="274" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Existing names</text>
+<text x="176" y="309" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">4  Solar     ·     5  Lunar</text>
+<path d="M332 90H366V285H332" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M366 187H403" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="413" y="114" width="282" height="146" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="554" y="161" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Find candidates</text>
+<text x="554" y="196" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">“Soler” is close</text>
+<text x="554" y="225" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">to “Solar”.</text>
+<path d="M700 187H738" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="748" y="114" width="345" height="146" rx="15" fill="#e8f7f3" stroke="#27927d" stroke-width="2"/>
+<text x="920.5" y="161" font-size="25" font-weight="700" text-anchor="middle" fill="#08745e">Model chooses ID 4</text>
+<text x="920.5" y="196" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Attach Lights to Solar.</text>
+<text x="920.5" y="225" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Keep one stage.</text>
+</svg>

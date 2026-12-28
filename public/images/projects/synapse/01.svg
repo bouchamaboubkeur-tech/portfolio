@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="358" viewBox="0 0 1120 358" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+<path fill="#5e6f8b" d="M0 0L7 4L0 8L2 4Z"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="26" y="113" width="253" height="132" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="152.5" y="153" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Your message</text>
+<text x="152.5" y="188" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">“Move Mira’s set</text>
+<text x="152.5" y="217" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">to 9 PM.”</text>
+<path d="M282 179H325V90H370" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<path d="M325 179V268H370" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="380" y="26" width="331" height="128" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="545.5" y="64" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Chat model</text>
+<text x="545.5" y="99" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Reads the conversation</text>
+<text x="545.5" y="128" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">and writes a reply.</text>
+<rect x="380" y="204" width="331" height="128" rx="15" fill="#edf1ff" stroke="#5871da" stroke-width="2"/>
+<text x="545.5" y="242" font-size="25" font-weight="700" text-anchor="middle" fill="#244cce">Graph model</text>
+<text x="545.5" y="277" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Reads the plan and</text>
+<text x="545.5" y="306" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">chooses an update.</text>
+<path d="M717 90H770" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<path d="M717 268H770" stroke="#5e6f8b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr)"/>
+<rect x="780" y="26" width="312" height="128" rx="15" fill="#ffffff" stroke="#b0bfd5" stroke-width="2"/>
+<text x="936" y="64" font-size="25" font-weight="700" text-anchor="middle" fill="#15284c">Reply</text>
+<text x="936" y="99" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">“Atlas plays first,</text>
+<text x="936" y="128" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">then Mira.”</text>
+<rect x="780" y="204" width="312" height="128" rx="15" fill="#e8f7f3" stroke="#27927d" stroke-width="2"/>
+<text x="936" y="242" font-size="25" font-weight="700" text-anchor="middle" fill="#08745e">Proposed edit</text>
+<text x="936" y="277" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">Replace Mira’s old</text>
+<text x="936" y="306" font-size="22" font-weight="400" text-anchor="middle" fill="#15284c">time on Solar.</text>
+</svg>
