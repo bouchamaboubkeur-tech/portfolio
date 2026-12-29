@@ -27,7 +27,15 @@ export type ProjectContentBlock =
       content: string;
     }
   | {
+      type: "table";
+      caption: string;
+      columns: string[];
+      rows: string[][];
+    }
+  | {
       type: "image";
+      compact?: boolean;
+      mobile?: { src: string; height: number };
       dimensions?: [width: number, height: number];
       src: string;
       alt: string;

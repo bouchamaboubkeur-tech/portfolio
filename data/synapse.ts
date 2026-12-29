@@ -2,173 +2,152 @@ import type { Project, ProjectContentBlock } from "@/types/portfolio";
 
 const images = "/images/projects/synapse";
 
-function diagram(file: string, height: number, alt: string): ProjectContentBlock {
-  return { type: "image", src: `${images}/${file}.svg`, dimensions: [1120, height], alt };
+function diagram(file: string, height: number, mobileHeight: number, alt: string): ProjectContentBlock {
+  return {
+    type: "image",
+    src: `${images}/${file}.svg`,
+    dimensions: [768, height],
+    compact: true,
+    mobile: { src: `${images}/${file}-mobile.svg`, height: mobileHeight },
+    alt,
+  };
 }
 
 export const synapse: Project = {
   slug: "synapse",
   title: "Synapse — Agentic Graph Memory",
-  category: "Agentic AI / Knowledge Graphs",
+  category: "Applied AI / Knowledge Graphs",
   shortDescription:
-    "An AI assistant that maps decisions as you chat. Change your mind and the graph updates, with a link back to the message behind each change.",
+    "I built a graph engine that uses language models to extract, link and revise facts across turns in a conversation.",
   description:
-    "Mira was booked to play at 7 PM. Later, I moved her set to 9 PM. Both times are still in the chat. Which one belongs in the plan? I built Synapse to keep a visual record of what we’ve agreed on, even as the conversation changes direction.",
+    "Synapse maintains a versioned knowledge graph alongside a chat transcript. The graph records what the user has confirmed. The model decides which entities to reuse and which links to add, replace or remove. Python validates the proposed changes before saving them. I designed this separation so I could evaluate graph extraction independently of the chat response.",
   coverImage: `${images}/cover.webp`,
   coverImageAlt: "A connected graph points to a rising chart on a textured blue background.",
   demoVideo: { src: "/videos/synapse-demo.mp4" },
-  technologies: ["Qwen3", "GPT-OSS 120B", "Groq", "Ollama", "Python", "FastAPI", "React"],
+  technologies: ["Python", "FastAPI", "Qwen3", "GPT-OSS 120B", "Ollama", "Groq", "NetworkX", "SQLite", "React", "TypeScript"],
   featured: true,
   links: [
     { label: "View on GitHub", url: "https://github.com/bouchamaboubkeur-tech/Synaps", type: "github" },
   ],
   sections: [
     {
-      eyebrow: "01 / Agentic workflow",
-      title: "One message, two different jobs",
+      eyebrow: "01 / System architecture",
+      title: "Separate workers for chat and graph extraction",
       content: [
         {
           type: "text",
           content:
-            "In the demo, I’m planning a music festival called Nova. When I move Mira’s set, I also ask who plays first. One model call writes a reply using the conversation. A second call decides what should change in the graph. The chat can continue while the graph catches up.",
+            "A React and TypeScript client sends messages to FastAPI. SQLite stores the transcript and queues work for two Python workers. One streams the assistant’s reply. The other processes messages in order and updates the graph. Only user turns trigger extraction. Assistant replies can provide context for the next turn.",
         },
-        diagram("01", 358, "The same request goes to two model calls. One answers the user. The other proposes replacing Mira’s time on the Solar stage."),
+        diagram("architecture", 202, 305, "React sends messages to FastAPI. SQLite queues work for a chat worker that streams tokens and a graph worker that produces versioned edits."),
         {
           type: "text",
           content:
-            "The agentic part is the choice of action. On each user turn, the model can add a connection, replace one, remove one or leave the graph alone. Its job ends there. The app checks the proposed action and keeps a record of what changed.",
+            "Both workers can run independently, but local inference shares one Ollama slot. The scheduler prioritizes chat. To avoid starving the graph worker, it gives the oldest waiting job the next slot after three bypasses or five seconds. WebSockets carry new text and graph changes back to the client, where React Flow renders the graph and ELK lays out new nodes.",
         },
       ],
     },
     {
-      eyebrow: "02 / Intent",
-      title: "Is 9 PM an idea or a decision?",
+      eyebrow: "02 / Model integration",
+      title: "One extraction interface for local and hosted models",
       content: [
         {
           type: "text",
           content:
-            "All three messages below mention the same artist and time. Saving every mention would turn a question into a booking. I ask the model to look for what the user has confirmed and return an empty update when they’re just exploring an idea.",
+            "Qwen3 8B runs locally through Ollama for chat and graph extraction. I added GPT-OSS 120B through Groq as an alternative for extraction. Both adapters receive the same instructions and JSON schema, so I can replay a conversation and compare the resulting graphs.",
         },
-        diagram("02", 398, "A question about 9 PM and a suggestion to try 9 PM leave the schedule alone. A direct request to move the set replaces 7 PM."),
         {
           type: "text",
           content:
-            "Only user messages start a graph update. If the assistant suggests 9 PM, the suggestion stays in the chat. A later “yes, let’s do that” can use the earlier reply to explain what the user accepted.",
+            "Each job keeps its original model choice across retries. With hosted extraction, Groq receives the selected context and runs independently of the local chat model. For the recorded demo, I used a separate configuration with GPT-OSS 120B for both tasks.",
         },
       ],
     },
     {
-      eyebrow: "03 / Model input",
-      title: "What does the model need to know?",
+      eyebrow: "03 / Context selection",
+      title: "Fitting an evolving graph into the prompt",
       content: [
         {
           type: "text",
           content:
-            "“Move Mira’s set to 9 PM” leaves out the stage and the old time. The graph already links Solar to “Mira 7 PM”. I send that context with the new message, up to two earlier messages and a short set of instructions. A JSON schema tells the model how to write its answer.",
+            "Each extraction request includes the current user message, up to two earlier messages and a compact view of the active graph. I set a target of 400 estimated tokens for the graph portion. The estimate uses the serialized data and can differ from the provider’s token count.",
         },
-        diagram("03", 412, "The current message, recent conversation and graph enter the model alongside instructions and a fixed output format."),
-      ],
-    },
-    {
-      eyebrow: "04 / Context selection",
-      title: "What happens when the graph grows?",
-      content: [
+        diagram("context", 202, 313, "The context builder keeps the full active graph when it fits. Otherwise it ranks the relevant parts before assigning short IDs for this request."),
         {
           type: "text",
           content:
-            "For a small plan, I send the whole active graph. That lets the model see both stages, even if the last message mentions only one. As more artists, venues and dates come in, the graph can take up too much of the space available for the prompt.",
-        },
-        diagram("04", 380, "If the graph fits, Synapse keeps it whole. Otherwise it ranks the relevant parts and sends a smaller set of names, IDs and connections."),
-        {
-          type: "text",
-          content:
-            "When space runs out, Python gives priority to names in the new message, the previous user topic and nearby connections. This saves a separate model call. The trade-off is that an older detail can fall outside the selection.",
+            "When the graph exceeds that budget, Python ranks links using name matches, the previous user topic and neighboring nodes. It also checks spelling similarity. This narrows the search without another model call, but a missed reference can leave the model without the context it needs.",
         },
       ],
     },
     {
-      eyebrow: "05 / Entity matching",
-      title: "Does “Soler” mean the Solar stage?",
+      eyebrow: "04 / Graph reasoning",
+      title: "Reusing entities and predicting only the changes",
       content: [
         {
           type: "text",
           content:
-            "An early problem was duplicate nodes. If I typed a name differently, the model could start a second branch. I now give each existing name a short number for the current request. The model can use that number to point to a stage that already exists.",
+            "I give each selected entity a short ID that lasts for one request. The model decides whether a phrase refers to an existing entity or introduces a new one. It can reuse an ID at either end of a link, even when the wording changes. Similar spelling alone never merges two nodes.",
         },
-        diagram("05", 375, "Illustrative typo. Python brings Solar forward as a candidate for Soler. The model can choose ID 4 and attach Lights to the existing stage."),
         {
           type: "text",
           content:
-            "Python uses spelling similarity to bring likely matches to the model’s attention. The model decides whether they mean the same thing. That distinction matters if the festival really does have two stages with similar names.",
+            "I simplified the output to two arrays. The nodes array holds standalone concepts. The edges array holds directed pairs and edits to existing links. Two empty arrays mean no change. Dropping relationship labels reduced the number of fields the model had to predict, at the cost of losing explicit relationship types.",
+        },
+        {
+          type: "table",
+          columns: ["Entry in edges", "Graph operation"],
+          rows: [
+            ['[2, 5]', "Connect two existing entities using their IDs."],
+            ['[2, "New concept"]', "Attach a new concept to entity 2."],
+            ['["@e1", 5]', "Keep the source of link 1 and change its target to entity 5."],
+            ['["@e1", ""]', "Withdraw link 1 from the active graph."],
+          ],
+          caption: "IDs and link numbers are local to the current prompt. The database keeps permanent identifiers.",
         },
       ],
     },
     {
-      eyebrow: "06 / Structured output",
-      title: "A small edit can change the running order",
+      eyebrow: "05 / Validation and storage",
+      title: "Checking an update before it reaches the graph",
       content: [
         {
           type: "text",
           content:
-            "I started with a more detailed format. The model had to name each relationship and fill in extra fields, and local runs sometimes produced answers the app couldn’t read. I simplified the output to two lists. Nodes hold standalone ideas. Edges connect pairs of ideas, with the parent first.",
+            "Pydantic checks the response format. The graph engine then rejects unknown IDs, self-links and attempts to overwrite protected manual edits. On a failed check, the model gets one retry with feedback. A second failure leaves the active graph unchanged and records a diagnostic. Each accepted change links back to the message that triggered it.",
         },
-        diagram("06", 354, "Illustrative edit. The model refers to the first link as @e1 and replaces its target with Mira 9 PM. Solar remains the parent."),
+        diagram("validation", 192, 326, "A proposed change passes schema and graph checks before a database commit. Invalid changes receive one retry before the engine skips the update."),
         {
           type: "text",
           content:
-            "Here e1 stands for the existing link from Solar to Mira’s set. The model only needs to identify that link and give the new label. The Lunar stage and Atlas’s 8 PM set stay in place. The earlier schedule is still available in the version history.",
+            "NetworkX holds the directed graph in memory. Before committing a change to SQLite, the worker checks that the graph version it read is still current. If a manual edit changed that version, the job goes back into the queue. Periodic snapshots and a log of edits allow reconstruction of earlier versions without another model call.",
         },
       ],
     },
     {
-      eyebrow: "07 / Reliability",
-      title: "What if the model gets it wrong?",
+      eyebrow: "06 / Evaluation",
+      title: "Measuring graph quality separately from JSON validity",
       content: [
         {
           type: "text",
           content:
-            "An update might refer to an ID the model never received, connect a node to itself or try to overwrite a protected manual edit. Python checks the proposed changes together before saving them. If a check fails, the model gets one more attempt with feedback.",
-        },
-        diagram("07", 422, "A valid change is saved with its source. An invalid change gets one retry. If it still fails, the graph stays intact and the chat continues."),
-        {
-          type: "text",
-          content:
-            "A different mistake is harder to catch. Linking Mira to Lunar would be perfectly valid in the graph, even though she plays Solar. That’s why I let users open a node, jump to the message behind it and correct the graph themselves.",
+            "I compared both extraction models on 12 synthetic cases in a single domain. They cover creation, correction, deletion, typos, ambiguous requests and turns that should leave the graph unchanged. Each case starts from a known state. The test compares the final entities and directed links with a reference graph.",
         },
         {
-          type: "image",
-          src: `${images}/source.webp`,
-          dimensions: [2135, 1124],
-          alt: "The selected Mira 9 PM node points to the highlighted user message asking to move her set. Atlas remains on Lunar at 8 PM.",
-          caption: "Selecting the source under Mira’s node highlights the exact request in the chat.",
-        },
-      ],
-    },
-    {
-      eyebrow: "08 / Testing",
-      title: "Did the new time replace the old one?",
-      content: [
-        {
-          type: "text",
-          content:
-            "I tested the festival example in three turns. The first created Nova Festival and its two stages. The second added Mira and Atlas. The third moved Mira to 9 PM. I checked the connections after each turn, because a correct chat reply alone tells me very little about the graph.",
-        },
-        {
-          type: "image",
-          src: `${images}/schedule.svg`,
-          dimensions: [1120, 384],
-          alt: "After the first turn there are three nodes and two links. Adding the artists gives five nodes and four links. Moving Mira keeps five nodes and four links, with only her time changed.",
-          caption: "One recorded run. The graph kept five active nodes and four links after the edit. The reply put Atlas first.",
+          type: "table",
+          columns: ["Outcome", "Qwen3 8B", "GPT-OSS 120B"],
+          rows: [
+            ["Exact graph match", "4 / 12", "10 / 12"],
+            ["Accepted but incorrect", "8", "0"],
+            ["Skipped after retry", "0", "1"],
+            ["Provider rejected JSON", "0", "1"],
+          ],
+          caption: "One scored run per case with the same prompt and schema. An exact match requires the expected nodes and links, with no extra nodes or unresolved edits. Skips and provider rejections count as failures.",
         },
         {
           type: "text",
           content:
-            "I used GPT-OSS 120B through Groq for both tasks in this recorded demo. In the regular app, Qwen3 8B runs locally through Ollama for chat. I can replay the same messages with either model handling graph updates.",
-        },
-        {
-          type: "text",
-          content:
-            "In five separate checks, local Qwen reused the intended IDs, including examples with a typo, a plural and a synonym. Those are small tests. I still see missing details and links to the wrong parent. Next I want to measure how often each model makes those mistakes in longer conversations.",
+            "Qwen returned valid JSON in all 12 cases but produced nine extra links across the suite. This exposed the limit of schema validation. A model can follow the format and still misunderstand which relationships should change. GPT-OSS matched more graphs on this small test. Longer conversations with overlapping topics remain untested by this benchmark.",
         },
       ],
     },

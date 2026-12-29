@@ -55,22 +55,82 @@ export default function ProjectSections({
                 );
               }
 
+              if (block.type === "table") {
+                return (
+                  <div key={key} className="max-w-3xl overflow-x-auto rounded-xl border border-border">
+                    <table className="w-full text-left text-xs leading-5 tabular-nums sm:text-sm">
+                      <caption className="caption-bottom border-t border-border px-3 py-3 text-left text-xs leading-5 text-muted-foreground sm:px-5">
+                        {block.caption}
+                      </caption>
+                      <thead className="bg-surface text-foreground">
+                        <tr>
+                          {block.columns.map((column) => (
+                            <th key={column} scope="col" className="px-3 py-3 font-semibold sm:px-5">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map(([label, ...cells]) => (
+                          <tr key={label} className="border-t border-border">
+                            <th scope="row" className="px-3 py-2.5 font-medium text-foreground sm:px-5">
+                              {label}
+                            </th>
+                            {cells.map((cell, index) => (
+                              <td key={block.columns[index + 1]} className="px-3 py-2.5 text-muted-foreground sm:px-5">
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+
               if (block.type === "image") {
                 return (
-                  <figure key={key}>
+                  <figure key={key} className={block.compact ? "max-w-3xl" : undefined}>
                     <div className={block.dimensions
                       ? "overflow-hidden rounded-xl border border-border bg-surface"
                       : "group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface"}>
-                      <ZoomImage
-                        src={block.src}
-                        alt={block.alt}
-                        fill={!block.dimensions}
-                        width={block.dimensions?.[0]}
-                        height={block.dimensions?.[1]}
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, 1100px"
-                        className={block.dimensions ? "h-auto w-full" : "object-cover"}
-                      />
+                      {block.mobile ? (
+                        <>
+                          <div className="sm:hidden">
+                            <ZoomImage
+                              src={block.mobile.src}
+                              alt={block.alt}
+                              width={360}
+                              height={block.mobile.height}
+                              unoptimized
+                              className="h-auto w-full"
+                            />
+                          </div>
+                          <div className="hidden sm:block">
+                            <ZoomImage
+                              src={block.src}
+                              alt={block.alt}
+                              width={block.dimensions?.[0]}
+                              height={block.dimensions?.[1]}
+                              unoptimized
+                              className="h-auto w-full"
+                            />
+                          </div>
+                        </>
+                      ) : (
+                        <ZoomImage
+                          src={block.src}
+                          alt={block.alt}
+                          fill={!block.dimensions}
+                          width={block.dimensions?.[0]}
+                          height={block.dimensions?.[1]}
+                          unoptimized
+                          sizes="(max-width: 768px) 100vw, 1100px"
+                          className={block.dimensions ? "h-auto w-full" : "object-cover"}
+                        />
+                      )}
                     </div>
 
                     {block.caption && (

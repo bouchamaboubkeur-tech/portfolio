@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="192" viewBox="0 0 768 192" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path fill="#647794" d="M0 0 8 4 0 8 2 4Z"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<rect x="20" y="20" width="160" height="66" rx="10" fill="#edf2ff" stroke="#7692e3" stroke-width="1.3"/>
+<text x="100" y="46" font-size="16" font-weight="700" fill="#294fc0">Model output</text>
+<text x="100" y="68" font-size="14.5" font-weight="400" fill="#465a76">Nodes + edges</text>
+<rect x="216" y="20" width="157" height="66" rx="10" fill="white" stroke="#c4cfde" stroke-width="1.3"/>
+<text x="294.5" y="46" font-size="16" font-weight="700" fill="#192d4a">Pydantic</text>
+<text x="294.5" y="68" font-size="14.5" font-weight="400" fill="#465a76">Schema checks</text>
+<rect x="410" y="20" width="144" height="66" rx="10" fill="white" stroke="#c4cfde" stroke-width="1.3"/>
+<text x="482" y="46" font-size="16" font-weight="700" fill="#192d4a">Graph rules</text>
+<text x="482" y="68" font-size="14.5" font-weight="400" fill="#465a76">IDs and links</text>
+<rect x="590" y="20" width="158" height="66" rx="10" fill="#e8f7f1" stroke="#58a998" stroke-width="1.3"/>
+<text x="669" y="46" font-size="16" font-weight="700" fill="#0d7364">SQLite commit</text>
+<text x="669" y="68" font-size="14.5" font-weight="400" fill="#465a76">New version</text>
+<path d="M182 53H209" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none" marker-end="url(#end)"/>
+<path d="M375 53H403" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none" marker-end="url(#end)"/>
+<path d="M556 53H583" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none" marker-end="url(#end)"/>
+<path d="M295 88V115H482V88" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none"/>
+<path d="M388 115V137H256" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none" marker-end="url(#end)"/>
+<rect x="60" y="106" width="189" height="66" rx="10" fill="#edf2ff" stroke="#7692e3" stroke-width="1.3"/>
+<text x="154.5" y="132" font-size="16" font-weight="700" fill="#294fc0">First failure</text>
+<text x="154.5" y="154" font-size="14.5" font-weight="400" fill="#465a76">Retry with feedback</text>
+<path d="M388 115V137H508" stroke="#647794" stroke-linejoin="round" stroke-width="1.65" fill="none" marker-end="url(#end)"/>
+<rect x="515" y="106" width="193" height="66" rx="10" fill="white" stroke="#c4cfde" stroke-width="1.3"/>
+<text x="611.5" y="132" font-size="16" font-weight="700" fill="#192d4a">Second failure</text>
+<text x="611.5" y="154" font-size="14.5" font-weight="400" fill="#465a76">Skip this update</text>
+</svg>
