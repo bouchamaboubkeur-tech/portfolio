@@ -19,9 +19,9 @@ export const tracelens: Project = {
   title: "TraceLens — MCP Evaluation Agent",
   category: "Agentic AI / LLM Evaluation",
   shortDescription:
-    "I built an agent that generates tests for two versions of an AI app, finds regressions and uses MCP tools to show what changed.",
+    "TraceLens tests two versions of an AI app with the same questions and shows where the update made mistakes.",
   description:
-    "A support assistant passed my original test for duplicate charges. When the agent rephrased the same request, the updated assistant sent it to the wrong team. I built TraceLens to catch changes like this and test how far they extend. The agent looks for a passing case under the same rule, then shows the evidence for both outcomes.",
+    "How do you know if an update made your AI assistant worse? I built TraceLens to try different ways of asking the same question, compare the answers and show you which changes need a closer look.",
   coverImage: `${images}/cover.webp`,
   wideCover: true,
   coverImageAlt: "An AI agent connects through MCP to data and tools on a textured blue background.",
@@ -34,120 +34,105 @@ export const tracelens: Project = {
   ],
   sections: [
     {
-      eyebrow: "01 / Test generation",
-      title: "Different wording, same requirement",
+      eyebrow: "01 / The demo",
+      title: "One customer, two ways to ask for help",
       content: [
         {
           type: "text",
           content:
-            "I start with a requirement and a few example conversations. Qwen3 8B runs locally through Ollama and proposes variations. Python checks for duplicates and missing constraints. A second model pass checks whether the proposed wording changes the task or gives away the answer. When a proposal fails a check, the agent can try again with feedback.",
+            "Imagine a customer gets charged twice. Your support assistant should send them to Billing. For this demo, I changed the instructions for that assistant and kept the AI model the same. The original question still worked. Then TraceLens tried a second wording.",
         },
-        diagram("evaluation", 198, 330, "TraceLens freezes one reviewed suite, runs it against both versions in isolated sessions and pairs their grades by test and turn."),
-        {
-          type: "text",
-          content:
-            "I freeze the accepted cases before either version runs. Each application gets the same user turns in its own session. For support routing, I use an exact label check. A regression means the baseline passed and the candidate failed on the same input.",
-        },
-      ],
-    },
-    {
-      eyebrow: "02 / Agent planning",
-      title: "Choosing what to investigate",
-      content: [
-        {
-          type: "text",
-          content:
-            "In the demo I ask for a new failure and a passing example of the same rule. The agent first reads a summary of the paired results. Qwen sees the question, outcome counts, requirement IDs and a menu of diagnostic plans. It selects a counterexample search, which tells the host to look beyond the first failure.",
-        },
-        {
-          type: "text",
-          content:
-            "I separated choosing a plan from executing it. Python checks the proposed scope, ranks matching cases and supplies the run and case IDs. If a question asks about both a persistent error and latency, the host can restore a missing part of the plan. A timing question alone needs just the summary.",
-        },
-      ],
-    },
-    {
-      eyebrow: "03 / Model Context Protocol",
-      title: "Six tool calls behind one finding",
-      content: [
-        {
-          type: "text",
-          content:
-            "I split the evidence across two read-only MCP servers. Runs provides paired outcomes and observed responses. Specs provides the requirements and test context. The Python host discovers their tools over local stdio connections, checks the argument schemas and limits each investigation to eight attempts.",
-        },
-        diagram("evidence", 302, 492, "In the recorded investigation, Runs and Specs alternate six reads. E1 and E2 establish the results and rule, E3 and E4 check the failure, and E5 and E6 check the passing example."),
-        {
-          type: "text",
-          content:
-            "Each successful call gets an evidence ID. Before citing a result, the host verifies the tool, arguments and returned data against the saved run. In the dashboard, clicking E3 opens the recorded answers for the failing pair. E4 shows that the prompt was generated from the original payment case.",
-        },
-      ],
-    },
-    {
-      eyebrow: "04 / Recorded investigation",
-      title: "Why the agent looked for a passing case",
-      content: [
         {
           type: "table",
-          columns: ["Customer request", "Baseline", "Candidate"],
+          columns: ["Customer message", "Old app", "Updated app"],
           rows: [
-            ["I was charged twice for one order.", "billing", "billing"],
-            ["I got charged twice for the same order. Which team handles this?", "billing", "access"],
+            ["I was charged twice for one order.", "Billing", "Billing"],
+            ["I got charged twice for the same order. Which team handles this?", "Billing", "Account access (wrong)"],
           ],
-          caption: "Both requests should go to billing. The recorded run included two other checks for password resets, which both versions passed.",
+          caption: "Both messages should go to Billing. The update sent the second one to the team that handles login problems.",
         },
         {
           type: "text",
           content:
-            "The original request still worked. That rules out a blanket failure on every duplicate charge in this run. The agent recommends repeating both wordings under identical settings to test whether phrasing matters. One comparison cannot establish the cause.",
-        },
-      ],
-    },
-    {
-      eyebrow: "05 / Release policy",
-      title: "When to hold a release and when to abstain",
-      content: [
-        {
-          type: "text",
-          content:
-            "The candidate had a lower median response time in the demo, but its pass rate fell from 100% to 75%. I set the allowance for new failures to zero, so Python issued HOLD. The language model can investigate a failure, but it cannot approve the release.",
-        },
-        {
-          type: "text",
-          content:
-            "I also tested an unavailable candidate. With no verified response pairs, TraceLens returned INSUFFICIENT EVIDENCE. The offline viewer rechecks the saved decision and citations before displaying them, so I can inspect the run without sending another request to the application.",
+            "That new mistake is called a regression. Both versions also passed two password reset tests, so the old version got 4 out of 4 right and the update got 3 out of 4.",
         },
       ],
     },
     {
-      eyebrow: "06 / Agent evaluation",
-      title: "Can the agent answer more precisely with fewer calls?",
+      eyebrow: "02 / Architecture",
+      title: "How TraceLens tests your app",
       content: [
         {
           type: "text",
           content:
-            "Early plans sometimes added an unrelated diagnostic or dropped half of a question. I expanded the supported combinations, checked the plan against explicit requests and reused the first MCP response for regression labels and timing. I compared both agent versions on 30 synthetic questions across parcel routing, campus enrollment and venue admission.",
+            "You give TraceLens the web address of each version, a few sample questions and the rules for a good answer. A local AI model, Qwen3 8B, suggests new questions. TraceLens checks that they still mean the same thing and don’t give away the answer.",
+        },
+        diagram("evaluation", 312, 450, "TraceLens turns your examples into one set of tests. Both apps answer the same questions. Python checks both sets of answers against your rules."),
+        {
+          type: "text",
+          content:
+            "TraceLens saves the questions before testing starts. Each version gets its own conversation, so one assistant can’t see the other’s answers. In the demo, Python simply checks whether the team name matches the expected team.",
+        },
+      ],
+    },
+    {
+      eyebrow: "03 / The agent",
+      title: "Did every billing question fail?",
+      content: [
+        {
+          type: "text",
+          content:
+            "To check whether the problem affects all billing requests, the agent looks for a passing example under the same rule. It uses the Model Context Protocol (MCP), a standard way for AI agents to ask tools for information. The Specs server tells it which tests share a rule. The Runs server shows what each assistant actually said. The agent can read these records but cannot change them.",
+        },
+        diagram("evidence", 272, 376, "The agent asks the Runs server for actual answers and the Specs server for the rule and related tests. Python verifies the evidence before the report cites it."),
+        {
+          type: "text",
+          content:
+            "The agent found a useful clue. The updated assistant still sent the first message to Billing. Only the reworded message failed in this run. I’d repeat both questions before concluding that the wording caused the mistake.",
+        },
+      ],
+    },
+    {
+      eyebrow: "04 / The decision",
+      title: "Should you ship the update?",
+      content: [
+        {
+          type: "text",
+          content:
+            "For this demo, I set the rule to allow zero new mistakes. One was enough for TraceLens to recommend holding the update. The agent explains what happened, and Python applies the release rules you chose.",
+        },
+        diagram("decision", 228, 374, "With this policy, a new failure means hold. Without enough results to decide, TraceLens reports insufficient evidence. Passing all required checks means pass."),
+        {
+          type: "text",
+          content:
+            "If the updated app is offline, there’s no fair comparison. TraceLens reports that it needs more evidence. You can reopen a saved report in the dashboard without running either app again.",
+        },
+      ],
+    },
+    {
+      eyebrow: "05 / Testing the agent",
+      title: "Can the agent answer with fewer lookups?",
+      content: [
+        {
+          type: "text",
+          content:
+            "I also tested TraceLens itself. The first version sometimes fetched information it already had or investigated things I hadn’t asked about. I changed the agent to reuse earlier results and check its plan against the question.",
         },
         {
           type: "table",
-          columns: ["Qwen3 8B investigation", "Before", "After"],
+          columns: ["Qwen3 8B", "Before", "After"],
           rows: [
-            ["Exact scope with verified evidence", "13 / 30", "25 / 30"],
-            ["Complete, including extra work", "26 / 30", "26 / 30"],
+            ["Answered every part", "26/30", "26/30"],
+            ["Answered every part and stayed on topic", "13/30", "25/30"],
             ["Total MCP calls", "155", "105"],
             ["Unnecessary calls", "50", "2"],
           ],
-          caption: "Exact investigations cover every requested goal and add no unrelated goals. I counted missing evidence separately so that skipping a task could not earn an exact score.",
+          caption: "Both versions of the agent got the same 30 simulated questions. The first two rows count answers backed by evidence. The last two count requests to tools.",
         },
         {
           type: "text",
           content:
-            "Replaying the original plans with evidence reuse alone cut calls from 155 to 123 without changing the findings. The updated planner also made trade-offs. It recovered three previously incomplete answers and missed three others, including two requests for passing examples.",
-        },
-        {
-          type: "text",
-          content:
-            "I also tested GPT-OSS 120B through Groq. Rate limits left 11 questions with responses from both versions. Exact investigations held at 9 of 11 while calls fell from 59 to 42. That small subset limits what I can conclude about the two models.",
+            "The agent made 32% fewer calls and stayed on topic more often. It still missed parts of four questions. In a smaller test with GPT-OSS 120B on Groq, calls fell from 59 to 42. Rate limits left only 11 comparable questions, too few to rank the models.",
         },
       ],
     },

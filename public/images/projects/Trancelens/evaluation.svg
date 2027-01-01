@@ -1,16 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="768" height="198" viewBox="0 0 768 198" font-family="Arial, Helvetica, sans-serif">
-<rect width="100%" height="100%" fill="#f8fafd"/>
-<path d="M197 99H248V52H289m-6-5 6 5-6 5M248 99V146H289m-6-5 6 5-6 5M476 52H521V146H476M521 99H560m-6-5 6 5-6 5" fill="none" stroke="#647794" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
-<rect x="18" y="68" width="178" height="62" rx="10" stroke="#8fa8ee" fill="#edf2ff"/>
-<text x="107" y="93" font-size="16" font-weight="700" fill="#254ebd" text-anchor="middle">Freeze one suite</text>
-<text x="107" y="114" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Prompts and rules</text>
-<rect x="292" y="21" width="182" height="62" rx="10" stroke="#c1cde0" fill="#fff"/>
-<text x="383" y="46" font-size="16" font-weight="700" fill="#1e3453" text-anchor="middle">Baseline</text>
-<text x="383" y="67" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Original version</text>
-<rect x="292" y="115" width="182" height="62" rx="10" stroke="#c1cde0" fill="#fff"/>
-<text x="383" y="140" font-size="16" font-weight="700" fill="#1e3453" text-anchor="middle">Candidate</text>
-<text x="383" y="161" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Updated version</text>
-<rect x="563" y="68" width="187" height="62" rx="10" stroke="#8cd6c8" fill="#eaf9f5"/>
-<text x="656.5" y="93" font-size="16" font-weight="700" fill="#11765f" text-anchor="middle">Compare each turn</text>
-<text x="656.5" y="114" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Same input and rule</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="312" viewBox="0 0 768 312" font-family="Arial, sans-serif">
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#6481a2" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+  <rect width="100%" height="100%" rx="18" fill="#f3f7fc"/>
+  <rect x="18" y="110" width="204" height="92" rx="12" fill="#fff" stroke="#c8d6e5"/>
+  <text text-anchor="middle" x="120" y="141" font-size="16" font-weight="700" fill="#183856">Examples and rules</text>
+  <text text-anchor="middle" x="120" y="162" font-size="14" font-weight="400" fill="#3b536b">You define what counts</text>
+  <text text-anchor="middle" x="120" y="180" font-size="14" font-weight="400" fill="#3b536b">as a correct answer</text>
+  <path d="M222 156H252" stroke="#6481a2" stroke-width="1.7" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="255" y="110" width="202" height="92" rx="12" fill="#e3efff" stroke="#a5c5fc"/>
+  <text text-anchor="middle" x="356" y="141" font-size="16" font-weight="700" fill="#154ba4">Test generator</text>
+  <text text-anchor="middle" x="356" y="162" font-size="14" font-weight="400" fill="#3b536b">Qwen3 proposes new</text>
+  <text text-anchor="middle" x="356" y="180" font-size="14" font-weight="400" fill="#3b536b">ways to ask each question</text>
+  <path d="M457 156H478V65H496" stroke="#6481a2" stroke-width="1.7" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="499" y="35" width="246" height="60" rx="12" fill="#fff" stroke="#c8d6e5"/>
+  <text text-anchor="middle" x="622" y="60" font-size="16" font-weight="700" fill="#183856">Old app</text>
+  <text text-anchor="middle" x="622" y="81" font-size="14" font-weight="400" fill="#3b536b">Same set of questions</text>
+  <path d="M457 156H478V247H496" stroke="#6481a2" stroke-width="1.7" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="499" y="217" width="246" height="60" rx="12" fill="#fff" stroke="#c8d6e5"/>
+  <text text-anchor="middle" x="622" y="242" font-size="16" font-weight="700" fill="#183856">Updated app</text>
+  <text text-anchor="middle" x="622" y="263" font-size="14" font-weight="400" fill="#3b536b">Same set of questions</text>
+  <path d="M622 95V122" stroke="#6481a2" stroke-width="1.7" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M622 217V190" stroke="#6481a2" stroke-width="1.7" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="499" y="125" width="246" height="62" rx="12" fill="#ddf5ee" stroke="#a0d8c9"/>
+  <text text-anchor="middle" x="622" y="151" font-size="16" font-weight="700" fill="#106454">Scoring · Python</text>
+  <text text-anchor="middle" x="622" y="172" font-size="14" font-weight="400" fill="#3b536b">Flags new mistakes</text>
 </svg>
