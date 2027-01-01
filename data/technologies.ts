@@ -1,15 +1,15 @@
 /**
- * Central technology → local SVG logo map.
+ * Central technology → local project logo map.
  *
- * All logos live in /public/images/tech/<name>.svg (black SVGs from
- * simpleicons.org or custom hand-crafted equivalents).
+ * Project-specific logos live in /public/images/tech/. Some projects reuse
+ * existing skill artwork. This map does not populate the skills ticker.
  *
  * The project detail page reads this map and renders every logo with
  * a grayscale + contrast filter so they always display in black & white,
  * matching the skills ticker aesthetic.
  *
  * To add a new technology:
- *  1. Drop its SVG into public/images/tech/
+ *  1. Drop its logo into public/images/tech/
  *  2. Add an entry here: "Display Name": "/images/tech/filename.svg"
  */
 
@@ -19,6 +19,10 @@ export const technologyLogos: Record<string, string> = {
   TypeScript: "/images/tech/typescript.svg",
 
   // ── Frameworks & Libraries ────────────────────────────────────────────────
+  HTTPX: "/images/tech/httpx.webp",
+  NetworkX: "/images/tech/networkx.svg",
+  Pydantic: "/images/tech/pydantic.svg",
+  pytest: "/images/tech/pytest.svg",
   FastAPI: "/images/tech/fastapi.svg",
   "Next.js": "/images/tech/nextdotjs.svg",
 
@@ -26,11 +30,14 @@ export const technologyLogos: Record<string, string> = {
   "OpenAI Realtime API": "/images/tech/openai.svg",
   "BGE-M3": "/images/tech/baai.svg",
   "GPT-OSS 120B": "/images/tech/openai.svg",
+  Groq: "/images/tech/groq.svg",
+  MCP: "/images/tech/modelcontextprotocol.svg",
   Qwen3: "/images/tech/qwen.svg",
   Ollama: "/images/tech/ollama.svg",
   OpenAI: "/images/tech/openai.svg",
 
   // ── Infrastructure & Services ─────────────────────────────────────────────
+  SQLite: "/images/tech/sqlite.svg",
   Twilio: "/images/tech/twilio.svg",
   Supabase: "/images/tech/supabase.svg",
   WebSockets: "/images/tech/websocket.svg",
