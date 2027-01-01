@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="198" viewBox="0 0 768 198" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#f8fafd"/>
+<path d="M197 99H248V52H289m-6-5 6 5-6 5M248 99V146H289m-6-5 6 5-6 5M476 52H521V146H476M521 99H560m-6-5 6 5-6 5" fill="none" stroke="#647794" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<rect x="18" y="68" width="178" height="62" rx="10" stroke="#8fa8ee" fill="#edf2ff"/>
+<text x="107" y="93" font-size="16" font-weight="700" fill="#254ebd" text-anchor="middle">Freeze one suite</text>
+<text x="107" y="114" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Prompts and rules</text>
+<rect x="292" y="21" width="182" height="62" rx="10" stroke="#c1cde0" fill="#fff"/>
+<text x="383" y="46" font-size="16" font-weight="700" fill="#1e3453" text-anchor="middle">Baseline</text>
+<text x="383" y="67" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Original version</text>
+<rect x="292" y="115" width="182" height="62" rx="10" stroke="#c1cde0" fill="#fff"/>
+<text x="383" y="140" font-size="16" font-weight="700" fill="#1e3453" text-anchor="middle">Candidate</text>
+<text x="383" y="161" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Updated version</text>
+<rect x="563" y="68" width="187" height="62" rx="10" stroke="#8cd6c8" fill="#eaf9f5"/>
+<text x="656.5" y="93" font-size="16" font-weight="700" fill="#11765f" text-anchor="middle">Compare each turn</text>
+<text x="656.5" y="114" font-size="14" font-weight="400" fill="#475976" text-anchor="middle">Same input and rule</text>
+</svg>

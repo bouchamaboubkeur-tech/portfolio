@@ -12,13 +12,24 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-150 hover:border-foreground/25 hover:shadow-card-hover">
       {/* Cover image */}
       <div className="relative aspect-video w-full overflow-hidden bg-surface">
+        {project.wideCover && project.coverImage && (
+          <Image
+            src={project.coverImage}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 550px"
+            className="object-cover"
+          />
+        )}
         {project.coverImage ? (
           <Image
             src={project.coverImage}
             alt={project.coverImageAlt ?? `${project.title} cover image`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 550px"
-            className="object-cover transition-transform duration-500 ease-out "
+            className={project.wideCover
+              ? "object-contain scale-[1.28] [mask-image:linear-gradient(transparent_21%,black_31%_69%,transparent_79%)]"
+              : "object-cover transition-transform duration-500 ease-out"}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">

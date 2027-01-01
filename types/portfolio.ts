@@ -76,6 +76,7 @@ export type Project = {
   /** Path relative to /public, displayed after the overview. */
   coverImage?: string;
   coverImageAlt?: string;
+  wideCover?: boolean;
 
   /** Existing gallery images. */
   gallery?: GalleryImage[];
